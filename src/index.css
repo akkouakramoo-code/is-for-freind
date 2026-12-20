@@ -1,0 +1,172 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", "Cairo", sans-serif;
+  --font-arabic: "Cairo", "Outfit", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-void: #06040c;
+  --color-nebula: #0c0717;
+  --color-surface: #130d20;
+  --color-silver: #f4f2fa;
+  --color-silver-muted: #b8afc9;
+  --color-violet-orb: #9b51e0;
+  --color-magenta-arc: #e626c6;
+}
+
+@layer base {
+  html {
+    background-color: #06040c;
+    color: #f4f2fa;
+    font-family: var(--font-display);
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: #06040c;
+    overflow-x: hidden;
+    letter-spacing: 0.008em;
+  }
+}
+
+/* Signature Cosmic Surface & Shimmer */
+.cosmic-plate {
+  background: rgba(16, 10, 29, 0.72);
+  border: 1px solid rgba(196, 173, 255, 0.14);
+}
+
+.cosmic-plate-strong {
+  background: rgba(11, 7, 21, 0.86);
+  border: 1px solid rgba(212, 194, 255, 0.18);
+}
+
+.silver-wordmark {
+  background: linear-gradient(180deg, #ffffff 0%, #e7e1f5 48%, #b3a7cf 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Concentric orbital motion */
+@keyframes orbit-spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbit-spin-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes float-orb {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes smile-draw {
+  from {
+    stroke-dashoffset: 180;
+    opacity: 0.2;
+  }
+  to {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes sheen-sweep {
+  0% {
+    transform: translateX(-140%) skewX(-22deg);
+  }
+  55%, 100% {
+    transform: translateX(260%) skewX(-22deg);
+  }
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-orbit-slow {
+  animation: orbit-spin-slow 24s linear infinite;
+}
+
+.animate-orbit-reverse {
+  animation: orbit-spin-reverse 32s linear infinite;
+}
+
+.animate-orbit-fast {
+  animation: orbit-spin-slow 12s linear infinite;
+}
+
+.animate-float-orb {
+  animation: float-orb 6s ease-in-out infinite;
+}
+
+.animate-smile-draw {
+  stroke-dasharray: 180;
+  animation: smile-draw 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.cta-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.32),
+    transparent
+  );
+  transform: translateX(-140%) skewX(-22deg);
+  animation: sheen-sweep 4.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  pointer-events: none;
+}
+
+.animate-marquee {
+  animation: marquee-scroll 30s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-orbit-slow,
+  .animate-orbit-reverse,
+  .animate-orbit-fast,
+  .animate-float-orb,
+  .animate-marquee,
+  .cta-sheen::after {
+    animation: none !important;
+  }
+
+  .animate-smile-draw {
+    stroke-dashoffset: 0 !important;
+    animation: none !important;
+  }
+}

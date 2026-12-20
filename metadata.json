@@ -1,0 +1,6 @@
+{
+  "name": "كوكب نجوم أشرف — moh.ashr:)",
+  "description": "Interactive 3D cosmic portal, soundboard, and live invite hub for the كوكب نجوم أشرف (moh.ashr:)) Discord server.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
